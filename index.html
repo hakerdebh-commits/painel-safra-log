@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safralog | Painel Logístico</title>
+  <style>
+    :root {
+      --navy: #061d49;
+      --navy2: #083475;
+      --gold: #c79333;
+      --gold2: #e5b85d;
+      --bg: #edf2f8;
+      --paper: #ffffff;
+      --ink: #0c1424;
+      --muted: #667085;
+      --line: #d7deea;
+      --green: #16a34a;
+      --red: #dc2626;
+      --yellow: #f59e0b;
+      --blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(199,147,51,.18), transparent 28%),
+        linear-gradient(135deg,#f7faff,#e8eef7);
+      color: var(--ink);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--navy), #071735);
+      color: white;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(6,29,73,.22);
+    }
+
+    .brand {
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -.7px;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: var(--gold2);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .menu button {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: #eaf1ff;
+      padding: 13px 14px;
+      border-radius: 14px;
+      text-align: left;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .menu button.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: white;
+      border: none;
+    }
+
+    .sidebar-card {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e6eefc;
+    }
+
+    .main {
+      display: grid;
+      gap: 18px;
+    }
+
+    .topbar {
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(15,23,42,.09);
+    }
+
+    .topbar h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 30px;
+      letter-spacing: -.5px;
+    }
+
+    .topbar p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: white;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: white;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(15,23,42,.06);
+    }
+
+    .card span {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .card h3 {
+      margin: 10px 0 4px;
+      font-size: 34px;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(15,23,42,.08);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    input, select {
+      height: 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--navy2);
+      box-shadow: 0 0 0 4px rgba(8,52,117,.10);
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      text-align: left;
+      padding: 13px;
+    }
+
+    td {
+      padding: 13px;
+      border-top: 1px solid #e5e7eb;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .status {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .captado {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pendente {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .carregando {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .finalizado {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .delete {
+      color: var(--red);
+      background: #fee2e2;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    @media(max-width: 1000px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media(max-width: 620px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Safralog</h1>
+        <p>Centro de comando logístico</p>
+      </div>
+
+      <div class="menu">
+        <button class="active">Dashboard</button>
+        <button>Ordem de Carregamento</button>
+        <button>Captação de Veículos</button>
+        <button>Controle de Embarques</button>
+        <button>Estadias</button>
+        <button>Manifestos</button>
+        <button>Notas Fiscais</button>
+        <button>Transportadoras</button>
+      </div>
+
+      <div class="sidebar-card">
+        <strong>Administração</strong><br>
+        Controle visual inicial do projeto Safralog. Depois vamos ligar no Supabase para salvar tudo de verdade.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>Dashboard Operacional</h2>
+          <p>Controle de safra, veículos, estadias, embarques e ordens de carregamento.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn-white" onclick="window.print()">Imprimir</button>
+          <button class="btn-gold" onclick="addDemo()">+ Novo Registro</button>
+        </div>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <span>Veículos Captados</span>
+          <h3 id="totalCaptados">12</h3>
+          <p>+3 hoje</p>
+        </div>
+
+        <div class="card">
+          <span>Embarques Ativos</span>
+          <h3>8</h3>
+          <p>Operação em andamento</p>
+        </div>
+
+        <div class="card">
+          <span>Estadias Pendentes</span>
+          <h3>4</h3>
+          <p style="color: var(--yellow)">Atenção</p>
+        </div>
+
+        <div class="card">
+          <span>Finalizados</span>
+          <h3>27</h3>
+          <p>Semana atual</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Controle de Caminhões</h3>
+          <input id="search" placeholder="Buscar placa, motorista ou destino..." oninput="filterRows()" />
+        </div>
+
+        <div class="form">
+          <input id="placa" placeholder="Placa" />
+          <input id="motorista" placeholder="Motorista" />
+          <input id="destino" placeholder="Destino" />
+          <select id="status">
+            <option>Captado</option>
+            <option>Pendente</option>
+            <option>Carregando</option>
+            <option>Finalizado</option>
+          </select>
+          <button class="btn-blue" onclick="addRow()">Adicionar</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Placa</th>
+              <th>Motorista</th>
+              <th>Destino</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr>
+              <td><span class="status captado">Captado</span></td>
+              <td>ABC1D23</td>
+              <td>João Silva</td>
+              <td>Santos/SP</td>
+              <td><button class="delete" onclick="this.closest('tr').remove()">Excluir</button></td>
+            </tr>
+            <tr>
+              <td><span class="status carregando">Carregando</span></td>
+              <td>RDR8A10</td>
+              <td>Carlos Lima</td>
+              <td>Jataí/GO</td>
+              <td><button class="delete" onclick="this.closest('tr').remove()">Excluir</button></td>
+            </tr>
+            <tr>
+              <td><span class="status pendente">Pendente</span></td>
+              <td>LOG7B44</td>
+              <td>Marcos Souza</td>
+              <td>Alto Araguaia/MT</td>
+              <td><button class="delete" onclick="this.closest('tr').remove()">Excluir</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function statusClass(status) {
+      const value = status.toLowerCase();
+      if (value === "captado") return "captado";
+      if (value === "pendente") return "pendente";
+      if (value === "carregando") return "carregando";
+      return "finalizado";
+    }
+
+    function addRow() {
+      const placa = document.getElementById("placa").value || "SEM PLACA";
+      const motorista = document.getElementById("motorista").value || "Não informado";
+      const destino = document.getElementById("destino").value || "Não informado";
+      const status = document.getElementById("status").value;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="status ${statusClass(status)}">${status}</span></td>
+        <td>${placa}</td>
+        <td>${motorista}</td>
+        <td>${destino}</td>
+        <td><button class="delete" onclick="this.closest('tr').remove()">Excluir</button></td>
+      `;
+
+      document.getElementById("tbody").prepend(tr);
+
+      document.getElementById("placa").value = "";
+      document.getElementById("motorista").value = "";
+      document.getElementById("destino").value = "";
+    }
+
+    function addDemo() {
+      document.getElementById("placa").value = "SAF4A22";
+      document.getElementById("motorista").value = "Motorista Teste";
+      document.getElementById("destino").value = "Santos/SP";
+      document.getElementById("status").value = "Captado";
+      addRow();
+    }
+
+    function filterRows() {
+      const term = document.getElementById("search").value.toLowerCase();
+      document.querySelectorAll("#tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(term) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
